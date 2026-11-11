@@ -10,9 +10,21 @@ Ensure the codebase remains highly maintainable and friendly to human developers
 
 ## Git workflow
 
+### Index and undo
+
 Do not stage or unstage any changes unless explicitly instructed otherwise. Preserve the Git index exactly as you found it.
 
 If you need to undo a previous modification, do so by editing the file rather than using Git. Any such undo must be reflected as an unstaged modification.
+
+### Worktree slots
+
+Run tasks that need their own branch in reusable worktree slots rather than separate clones or per-task worktrees, so build caches stay warm between tasks.
+
+- **Equal slots:** The main checkout and its worktrees are interchangeable slots with no roles. Place worktrees next to the main checkout as `<repo>-<n>`, never nested inside it. Never move the main checkout, and never remove a slot unless asked.
+- **Pick a free slot:** A slot is free when it is on a detached HEAD with a clean working tree. Use the current slot if it is free; otherwise move to another free one. If none is free, ask before creating a new slot with `git worktree add --detach`.
+- **Claim and release:** Run `git fetch` first, then claim a slot with `git switch -c <branch> origin/<default-branch>` or by switching to an existing branch, and commit only on a branch. When the task is done, release it with `git switch --detach origin/<default-branch>`, keeping the branch.
+- **Share ignored files:** Ignored files are per worktree. List those every slot needs, such as scratch directories, local env files, and local tool settings, in `.git/info/shared` (one repository-relative path per line; shared by all worktrees and never committed). In each other slot, symlink every listed path to the main checkout's copy. Create missing links without asking whenever you create or claim a slot or change the list; if a slot has a real file that differs, report it instead of overwriting it. A `dir/` ignore pattern does not match a symlink, so add `/dir` to `.git/info/exclude` if needed.
+- **Report the slot:** Tell the user which slot path you are working in.
 
 ## Tool management
 

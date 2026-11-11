@@ -57,6 +57,7 @@
 	co = checkout
 	cob = checkout -b
 	coB = checkout -B
+	cod = checkout --detach
 	col = checkout -
 	################
 	cf = config
@@ -235,3 +236,10 @@
 	ui = update-index
 	uiskw = update-index --skip-worktree
 	uinskw = update-index --no-skip-worktree
+	################
+	wt = worktree
+	wta = worktree add
+	wtad = worktree add --detach
+	wtl = worktree list
+	wtpr = worktree prune
+	wtrm = worktree remove

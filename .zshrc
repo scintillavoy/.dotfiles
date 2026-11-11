@@ -270,6 +270,7 @@ alias gbssk='git bisect skip'
 alias gco='git checkout'
 alias gcob='git checkout -b'
 alias gcoB='git checkout -B'
+alias gcod='git checkout --detach'
 alias gcol='git checkout -'
 
 alias gcf='git config'
@@ -448,6 +449,13 @@ alias gtr='git ls-remote --tags'
 alias gui='git update-index'
 alias guiskw='git update-index --skip-worktree'
 alias guinskw='git update-index --no-skip-worktree'
+
+alias gwt='git worktree'
+alias gwta='git worktree add'
+alias gwtad='git worktree add --detach'
+alias gwtl='git worktree list'
+alias gwtpr='git worktree prune'
+alias gwtrm='git worktree remove'
 
 # ------------------------------------------------------------------------------
 # Rust & Cargo
