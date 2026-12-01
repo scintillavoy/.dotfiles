@@ -16,6 +16,11 @@ Do not stage or unstage any changes unless explicitly instructed otherwise. Pres
 
 If you need to undo a previous modification, do so by editing the file rather than using Git. Any such undo must be reflected as an unstaged modification.
 
+### Commits and merges
+
+- **One commit until review:** Squash a branch into one commit before opening its pull request. After that, add review fixes as new commits and merge the default branch in rather than rebasing.
+- **Show conflict resolutions:** After resolving conflicts, commit the merge and give the user `git show --remerge-diff HEAD` as a file (`git range-diff` after a rebase); push only after they review it. Correct mistakes by amending, never with `git revert -m`.
+
 ### Worktree slots
 
 Run tasks that need their own branch in reusable worktree slots rather than separate clones or per-task worktrees, so build caches stay warm between tasks.
