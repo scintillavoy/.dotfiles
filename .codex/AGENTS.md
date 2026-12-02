@@ -37,12 +37,12 @@ Defaults: the project's established conventions win. These follow [Effective Dar
 
 Do branch work in reusable worktree slots, not separate clones or per-task worktrees, so build caches stay warm. Slots are `<repo>-<n>` directories beside the main checkout, never nested in it, and all are interchangeable. Never move the main checkout or remove a slot unless asked.
 
-- **Pick:** A slot is free when it is on a detached HEAD with a clean tree. Use the current slot if free; otherwise switch your working directory into another free one before editing or building, rather than reaching into it by absolute path. If none is free, ask before running `git worktree add --detach`.
+- **Pick:** A slot is free when it is on a detached HEAD with a clean tree, meaning `git status --porcelain` prints nothing. Use the current slot if free; otherwise switch your working directory into another free one before editing or building, rather than reaching into it by absolute path. If none is free, release a slot that Status would mark ♻️, tell the user which branch you released, and use it. If there is none, ask before running `git worktree add --detach`.
 - **Resume:** Your branch is the one this conversation claimed, not necessarily the working directory's. Before editing or building, switch into the slot `git worktree list` shows for it, or claim a free one if none has it.
 - **Claim and release:** Run `git fetch`, then `git switch -c <branch> origin/<default-branch>` or switch to an existing branch; commit only on a branch. When done, run `git switch --detach origin/<default-branch>`, keeping the branch.
 - **Share ignored files:** `.git/info/shared` lists repository-relative paths every slot needs, one per line, such as env files, scratch directories, and local tool settings. Whenever you create or claim a slot or change the list, symlink each missing path in every other slot to the main checkout's copy without asking; report, don't overwrite, a differing real file. If a `dir/` ignore pattern misses the symlink, add `/dir` to `.git/info/exclude`.
 - **Report:** Tell the user which slot path you are working in.
-- **Status:** When asked how the slots are, run `git fetch` and answer in the form below. Number slots by `<n>`, with 0 for the main checkout. Status is `🟢 Free`, `♻️ <branch>` when the tree is clean and the branch's PR is merged or closed, or `🛠️ <branch>` otherwise. PR is `#<n> <state>`, empty when there is none; omit the column when `gh` is unavailable. After the legend, add bullets only for what the user should notice, such as uncommitted changes on a branch whose PR is merged; otherwise end with the legend.
+- **Status:** When asked how the slots are, run `git fetch` and answer in the form below. Number slots by `<n>`, with 0 for the main checkout. Status is `🟢 Free`, `♻️ <branch>` when the tree is clean and the branch's PR is merged, closed, or opened by someone else (a colleague's branch checked out for review), or `🛠️ <branch>` otherwise, with `detached` in place of the branch on a detached HEAD. PR is `#<n> <state>`, empty when there is none; omit the column when `gh` is unavailable. After the legend, add bullets only for what the user should notice, such as uncommitted changes on a detached HEAD or on a branch whose PR is merged; otherwise end with the legend.
 
   ```markdown
   | Slot | Status | PR |
@@ -51,10 +51,13 @@ Do branch work in reusable worktree slots, not separate clones or per-task workt
   | 1 | ♻️ `feature-a` | #12 merged |
   | 2 | 🛠️ `feature-b` | #15 open |
   | 3 | 🛠️ `fix-c` | #10 merged |
+  | 4 | ♻️ `feature-d` | #18 open |
+  | 5 | 🛠️ detached | |
 
   🟢 free · ♻️ can be freed · 🛠️ in use
 
   - 3: PR #10 is merged, but `example.txt` has uncommitted changes.
+  - 5: `notes.md` has uncommitted changes on a detached HEAD.
   ```
 
 ## Tools
