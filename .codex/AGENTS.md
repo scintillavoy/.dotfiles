@@ -30,6 +30,7 @@ Defaults: the project's established conventions win. These follow [Effective Dar
 ## Git
 
 - Don't stage or unstage changes unless explicitly asked. Undo your own edits by editing the file, not with Git.
+- Don't credit yourself in the commit: no AI author and no `Co-authored-by` or similar trailer.
 - Squash a branch into one commit before opening its pull request. After that, add review fixes as new commits and merge the default branch in rather than rebasing.
 - After resolving conflicts, commit the merge and give the user `git show --remerge-diff HEAD` (`git range-diff` after a rebase) as a file; push only after they review it. Fix mistakes by amending, never with `git revert -m`.
 
