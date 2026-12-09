@@ -7,11 +7,11 @@ Follow these rules as written, except in sections marked as defaults, where the 
 Defaults.
 
 - **Write for human maintainers:** Make it obvious what each file is for, where logic lives, and where to change things, except in machine-managed files. Prefer simple, dense code; avoid redundant helpers, deep nesting, and over-engineered abstractions.
-- **Line limits:** Wrap code at 100 characters, and comment-only lines at 80 characters excluding indentation but never past 100. Leave Markdown prose unwrapped unless the file already wraps at 80, as markdownlint's MD013 does; never wrap code blocks, tables, headings, or long URLs.
+- **Line limits:** Wrap code at 100 characters, and comment-only lines at 80 characters excluding indentation but never past 100. Leave Markdown prose unwrapped unless the file already wraps at 80, as markdownlint's [MD013](https://github.com/DavidAnson/markdownlint/blob/main/doc/md013.md) does; never wrap code blocks, tables, headings, or long URLs.
 
 ## Types and errors
 
-Defaults after "Parse, don't validate" and Rust's explicit design. Adapt them to the language's idioms and weigh type safety against boilerplate; not every value needs its own type from the start.
+Defaults after ["Parse, don't validate"](https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/) and Rust's explicit design. Adapt them to the language's idioms and weigh type safety against boilerplate; not every value needs its own type from the start.
 
 - **Parse at boundaries:** Parse requests, config, database values, and external responses into domain types such as `EmailAddress` before business logic, rejecting bad input with typed errors. Pass parsed types onward without revalidating. Keep permission, state, and time rules in separate domain operations.
 - **Valid by construction:** Hide unchecked constructors behind parse or factory functions that return a valid value or an explicit error, and enforce cross-field invariants in the enclosing type. Use a builder for step-by-step assembly. A setter must validate its value, and fields that share an invariant change together in one operation.
@@ -20,7 +20,7 @@ Defaults after "Parse, don't validate" and Rust's explicit design. Adapt them to
 
 ## Documentation
 
-Defaults after Effective Dart's documentation guide, without the Dart-specific parts.
+Defaults after [Effective Dart's documentation guide](https://dart.dev/effective-dart/documentation), without the Dart-specific parts.
 
 - Keep docs and comments brief: explain intent and non-obvious constraints near their source of truth, without restating code or mutable facts such as counts and lists. Reference external context only when needed, by stable names rather than locations.
 - Use sentence case for headings. Write comments as sentences, even fragments: capitalize the first word unless it is a case-sensitive identifier, and end with terminal punctuation.
